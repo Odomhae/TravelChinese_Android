@@ -8,7 +8,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.widget.ImageButton
 import android.widget.Toast
-import android.window.OnBackInvokedDispatcher
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -100,6 +100,18 @@ class MainActivity : ComponentActivity() {
             window.statusBarColor = getColor(R.color.black)
         }
 
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastBackPressed < 2000) {
+                    finish()
+                } else {
+                    lastBackPressed = currentTime
+                    Toast.makeText(this@MainActivity, "뒤로 가기를 한 번 더 누르면 종료됩니다.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        })
+
         // 광고 초기화
         initializeAds()
 
@@ -107,16 +119,6 @@ class MainActivity : ComponentActivity() {
             TravelChineseTheme {
                 MainScreen()
             }
-        }
-    }
-
-    override fun onBackPressed() {
-        val currentTime = System.currentTimeMillis()
-        if (currentTime - lastBackPressed < 2000) {
-            super.onBackPressed() // 앱 종료
-        } else {
-            lastBackPressed = currentTime
-            Toast.makeText(this, "뒤로 가기를 한 번 더 누르면 종료됩니다.", Toast.LENGTH_SHORT).show()
         }
     }
 
