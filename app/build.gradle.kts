@@ -11,9 +11,9 @@ android {
     defaultConfig {
         applicationId = "com.odom.travelchinese"
         minSdk = 24
-        versionCode = 3
-        versionName = "1.1"
         targetSdk = 36
+        versionCode = 4
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
